@@ -30,6 +30,7 @@
 <div>
   <h3><code>Projects:</code></h3>
   <p>
+    <b><a href="https://github.com/Bhavyaveer44/LedgerAML">LedgerAML</a></b> : Double-entry ledger service with an AML monitoring pipeline fed by a transactional outbox<br><br>
     <b><a href="https://github.com/Bhavyaveer44/FinScope">FinScope</a></b> : Autonomous equity-research agent with a plan, tool-use, critique and revise loop<br><br>
     <b><a href="https://github.com/Bhavyaveer44/hybrag">Hybrag</a></b> : Hybrid RAG benchmarked end-to-end with RAGAS<br><br>
     <b><a href="https://github.com/Bhavyaveer44/rattafy">Rattafy</a></b> : AI exam-prep app with vision-OCR fallback and multi-provider LLM rotation<br><br>
