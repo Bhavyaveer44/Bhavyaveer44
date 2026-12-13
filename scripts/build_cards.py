@@ -24,8 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%*+=?/|{}[]~^"
-BG, FG, MUTED, RED, NOISE = "#ffffff", "#000000", "#3d3d3d", "#2da4b3", "#9a9a9a"
-HEAT = ["#ececec", "#c9c9c9", "#8c8c8c", "#3a3a3a", RED]
+BG, FG, MUTED, RED, NOISE = "#000000", "#ffffff", "#c2c2c2", "#2da4b3", "#5a5a5a"
+HEAT = ["#1c1c1c", "#454545", "#8c8c8c", "#e0e0e0", RED]
 VARIANTS = ("slab", "ticket", "grid")
 VARIANT = "slab"
 rng = random.Random(7)
@@ -71,7 +71,7 @@ def wipe(inner, t, dur=0.32):
 
 def svg(w, h, label, body):
     defs = ['<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-            '<rect width="2.2" height="6" fill="#000"/></pattern>'] + DEFS
+            '<rect width="2.2" height="6" fill="#fff"/></pattern>'] + DEFS
     DEFS.clear()
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{n(w)}" height="{n(h)}" viewBox="0 0 {n(w)} {n(h)}" role="img" aria-label="{attr(label)}">'
@@ -155,7 +155,7 @@ def ticker(x, y, w, h, items, t):
     L = len(s) * 7.4
     c = uid("tk")
     DEFS.append(f'<clipPath id="{c}"><rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}"/></clipPath>')
-    copies = "".join(text(x + 12 + k * L, y + h / 2 + 4, escape(s), 11.5, "#fff", MONO, 700, extra=
+    copies = "".join(text(x + 12 + k * L, y + h / 2 + 4, escape(s), 11.5, BG, MONO, 700, extra=
                           f'textLength="{n(L)}" lengthAdjust="spacing" xml:space="preserve"') for k in range(3))
     return (f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" fill="{FG}"/>'
             f'<g clip-path="url(#{c})"><g><animateTransform attributeName="transform" type="translate" from="0 0" '
@@ -173,7 +173,7 @@ def tape(x, y, s, t, size=11.5):
     return (f'<g transform="rotate(-2.5 {n(x)} {n(y)})"><g><animateTransform attributeName="transform" type="rotate" '
             f'values="-9 {n(x)} {n(y)};1 {n(x)} {n(y)};0 {n(x)} {n(y)}" keyTimes="0;.7;1" begin="{n(t)}s" dur=".35s" fill="freeze"/>'
             + wipe(f'<rect x="{n(x)}" y="{n(y - 15)}" width="{n(w)}" height="22" fill="{RED}"/>'
-                   + text(x + 10, y + 0.5, escape(s.upper()), size, "#fff", MONO, 700, spacing=1.2), t, 0.2)
+                   + text(x + 10, y + 0.5, escape(s.upper()), size, BG, MONO, 700, spacing=1.2), t, 0.2)
             + "</g></g>")
 
 
@@ -204,7 +204,7 @@ def frame(W, H, name, idx):
         return (f'<rect x="6" y="6" width="{w}" height="{h}" fill="{FG}"/>'
                 f'<rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" fill="{BG}" stroke="{FG}" stroke-width="3"/>'
                 f'<rect x="1.5" y="1.5" width="{w - 3}" height="32" fill="{FG}"/>'
-                + label(18, 22, name, "#fff", size=11.5) + label(w - 40, 22, idx, "#fff", "end", 11.5)
+                + label(18, 22, name, BG, size=11.5) + label(w - 40, 22, idx, BG, "end", 11.5)
                 + f'<rect x="{w - 30}" y="9" width="16" height="16" fill="{RED}"/>')
     if VARIANT == "ticket":
         return (ticket_shape(0, 0, W, H, [(0, 46), (W, 46)])
@@ -227,9 +227,9 @@ def heading(title, idx):
         H = 64
         body = [f'<rect x="6" y="6" width="{W - 6}" height="{H - 6}" fill="{FG}"/>',
                 wipe(f'<rect x="1.5" y="1.5" width="{W - 9}" height="{H - 9}" fill="{FG}" stroke="{FG}" stroke-width="3"/>'
-                     + text(24, 38, escape(title.upper()), 24, "#fff", SANS, 900, spacing=0.5), 0.1, 0.4),
+                     + text(24, 38, escape(title.upper()), 24, BG, SANS, 900, spacing=0.5), 0.1, 0.4),
                 f'<g visibility="hidden">{show(0.45)}<rect x="{W - 84}" y="1.5" width="69" height="{H - 9}" fill="{RED}"/>'
-                + text(W - 49.5, 39, escape(idx), 24, "#fff", SANS, 900, "middle") + "</g>"]
+                + text(W - 49.5, 39, escape(idx), 24, BG, SANS, 900, "middle") + "</g>"]
     elif VARIANT == "ticket":
         H = 64
         body = [ticket_shape(0, 0, W, H, [(0, H / 2), (W, H / 2)]),
@@ -238,14 +238,13 @@ def heading(title, idx):
                 wipe(text(96, 42, escape(title.upper()), 24, FG, SANS, 900, spacing=0.5), 0.15, 0.4),
                 barcode(W - 164, 18, 136, 28, title, 0.3)]
     else:
-        H = 100
-        ticks = "".join(f'<line x1="{x}" y1="84" x2="{x}" y2="{84 + (9 if (x - 16) % 100 == 0 else 4)}" stroke="{FG}"/>'
-                        for x in range(16, W - 29, 20))
-        body = [f'<rect width="{W}" height="{H}" fill="{BG}"/><rect x="{W - 14}" width="14" height="{H}" fill="url(#hatch)"/>'
-                f'<line x1="{W - 14}" y1="0" x2="{W - 14}" y2="{H}" stroke="{FG}" stroke-width="1.5"/>',
-                wipe(text(16, 72, escape(title.upper()), 44, FG, SANS, 900, spacing=-1.5), 0.15, 0.45),
-                tape(20, 26, "\u00a7" + idx, 0.5, 11),
-                f'<rect x="16" y="83" width="{W - 46}" height="1.5" fill="{FG}"/>' + ticks]
+        H = 46
+        tw = 92 + len(title) * 15.5
+        body = [f'<path d="M1.5 {H} V1.5 H{n(tw)} L{n(tw + 22)} {H - 12} H{W - 1.5} V{H}" fill="{BG}" stroke="{FG}" stroke-width="3"/>',
+                f'<rect x="0" y="{H - 4}" width="{W}" height="4" fill="{FG}"/>',
+                f'<rect x="{n(tw + 40)}" y="{H - 12}" width="{n(W - tw - 41.5)}" height="8" fill="url(#hatch)" opacity=".5"/>',
+                tape(14, 29, "\u00a7" + idx, 0.4, 11),
+                wipe(text(80, 34, escape(title.upper()), 22, FG, SANS, 900, spacing=-0.3), 0.15, 0.45)]
     return svg(W, H, title, body)
 
 
@@ -428,40 +427,37 @@ def plotter(x0, y0, w, h, t):
 
 
 def build_intro(p, tokens):
-    W, H = 860, 500
+    W = 860
+    H = 182 + len(p["facts"]) * 25 + 52
 
     def fill(s):
         return re.sub(r"\{(\w+)\}", lambda m: str(tokens.get(m.group(1), "—")), s)
 
     b = [frame(W, H, f"{p['name']} / profile", "01")]
-    b.append(kinetic_name(26, 128, p["name"].upper(), 72))
-    mk, t = decrypt(28, 164, f"{p['role']}  —  @{p['github']}", 0.9, 14, MUTED)
+    b.append(kinetic_name(26, 104, p["name"].upper(), 60))
+    mk, t = decrypt(28, 134, f"{p['role']}  —  @{p['github']}", 0.9, 14, MUTED)
     b.append(mk)
-    b.append(wipe(f'<rect x="28" y="188" width="542" height="2" fill="{FG}"/>', 1.0, 0.5))
-    y0, step = 222, 25
+    b.append(wipe(f'<rect x="28" y="152" width="542" height="2" fill="{FG}"/>', 1.0, 0.5))
+    y0, step = 182, 25
     for i, r in enumerate(p["facts"]):
         y = y0 + i * step
         tr = 1.2 + i * 0.11
         b.append(wipe(label(28, y, r["key"]), tr, 0.2))
         mk, t = decrypt(150, y, fill(r["value"]), tr + 0.05, 13.5, RED if r.get("accent") else FG)
         b.append(mk)
-    b.append(plotter(604, 70, 222, 372, 0.6))
+    b.append(plotter(604, 62, 222, H - 96, 0.6))
 
     yb = y0 + len(p["facts"]) * step - 4
     t += 0.2
     if VARIANT == "slab":
         mk, te = typed(fill(p["now"]), t + 0.2)
         b.append(wipe(f'<rect x="28" y="{yb}" width="58" height="24" fill="{RED}"/>'
-                      + text(57, yb + 16.5, "NOW", 12, "#fff", MONO, 700, "middle", 1), t, 0.2))
+                      + text(57, yb + 16.5, "NOW", 12, BG, MONO, 700, "middle", 1), t, 0.2))
         b.append(text(98, yb + 17, mk + " " + cursor(te), 13, FG, MONO, 700, extra='xml:space="preserve"'))
-    elif VARIANT == "ticket":
+    else:
         b.append(barcode(28, yb, 200, 26, p["github"], t))
         mk, te = typed(fill(p["now"]), t + 0.4)
         b.append(text(240, yb + 17, mk + " " + cursor(te), 11.5, FG, MONO, 700, extra='xml:space="preserve"'))
-    else:
-        items = [fill(p["now"]), fill(p["facts"][0]["value"]), "LeetCode " + fill("{lc_solved} solved"),
-                 "Codeforces " + fill("{cf_rating}"), "@" + p["github"]]
-        b.append(wipe(ticker(28, yb, 542, 26, items, t), t, 0.4))
     return svg(W, H, f"{p['name']} — {p['role']}", b)
 
 
@@ -538,7 +534,7 @@ def build_rating(name, idx, rating, sub1, sub2, hist, tiers, empty):
     W, H = 440, 310
     b = [frame(W, H, name, idx)]
     if not hist:
-        b.append(text(24, 120, "\u2014", 58, "#c9c9c9", SANS, 900) if rating is None else odometer(24, 120, rating, 0.3, 58))
+        b.append(text(24, 120, "\u2014", 58, "#454545", SANS, 900) if rating is None else odometer(24, 120, rating, 0.3, 58))
         b.append(wipe(label(26, 144, "unrated") + label(26, 162, empty, FG), 0.5))
         L, R, Tp, B = 24, W - 70, 190, 262
         for i in range(4):
@@ -557,7 +553,7 @@ def build_rating(name, idx, rating, sub1, sub2, hist, tiers, empty):
     delta = f"{last[3]:+d}"
     dw = len(delta) * 8.4 + 16
     b.append(wipe(f'<rect x="{n(W - 30 - dw)}" y="74" width="{n(dw)}" height="22" fill="{RED if last[3] >= 0 else FG}"/>'
-                  + text(W - 30 - dw / 2, 89.5, delta, 13, "#fff", MONO, 700, "middle")
+                  + text(W - 30 - dw / 2, 89.5, delta, 13, BG, MONO, 700, "middle")
                   + text(W - 30, 112, escape(last[2].replace("Codeforces ", "")[:30]), 9.5, MUTED, MONO, anchor="end"), 0.9))
     L, R, Tp, B = 24, W - 70, 184, 262
     vals = [h[1] for h in hist]
@@ -661,7 +657,7 @@ def build_experience(items):
                  f'<rect x="{n(x + 1)}" y="{card_y + 1}" width="{n(cw - 2)}" height="{ch - 2}" fill="{BG}" stroke="{FG}" stroke-width="2"/>')
             if current[i]:
                 g += (f'<rect x="{n(x + cw - 64)}" y="{card_y + 14}" width="50" height="20" fill="{RED}"/>'
-                      + text(x + cw - 39, card_y + 28, "NOW", 11, "#fff", MONO, 700, "middle", 1))
+                      + text(x + cw - 39, card_y + 28, "NOW", 11, BG, MONO, 700, "middle", 1))
             b.append(wipe(g + text(x + 18, card_y + 58, "@ " + escape(it["company"]), 13, RED, MONO, 700)
                           + text(x + 18, card_y + 82, escape(it["location"].upper()), 11, MUTED, MONO, spacing=1), tc, 0.35))
             mk, _ = decrypt(x + 18, card_y + 34, it["role"], tc + 0.2, 16, FG, 700)
@@ -685,7 +681,7 @@ def build_experience(items):
              + text(px + 16, card_y + 52, "→ " + escape(end.strip().upper()), 12, FG, MONO, 700))
         if current[i]:
             g += (f'<rect x="{n(px + 16)}" y="{card_y + 70}" width="48" height="20" fill="{RED}"/>'
-                  + text(px + 40, card_y + 84, "LIVE", 11, "#fff", MONO, 700, "middle", 1))
+                  + text(px + 40, card_y + 84, "LIVE", 11, BG, MONO, 700, "middle", 1))
         else:
             g += barcode(px + 16, card_y + 68, stub - 32, 24, it["company"], t + 0.3)
         b.append(wipe(g, t, 0.4))
@@ -744,35 +740,34 @@ BUTTONS = ["EMAIL", "LINKEDIN", "GITHUB", "LEETCODE", "CODEFORCES"]
 # ---------------------------------------------------------------- stack + project tickets (ticket style in every variant)
 def chip(x, y, s, t, solid=True, size=11.5, h=24):
     w = len(s) * (size * 0.6 + 0.4) + 22
-    fill, ink = (FG, "#fff") if solid else (BG, FG)
+    fill, ink = (FG, BG) if solid else (BG, FG)
     return w, wipe(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{h}" fill="{fill}" stroke="{FG}" stroke-width="1.5"/>'
                    + text(x + 11, y + h / 2 + size * 0.36, escape(s.upper()), size, ink, MONO, 700, spacing=0.4), t, 0.18)
 
 
 def build_stack(groups):
-    W, stub, pad = 860, 150, 24
-    x0, xmax = stub + pad, W - pad
-    rows, y, t = [], 30, 0.5
-    for gi, (name, items) in enumerate(groups):
-        rows.append(label(x0, y + 4, name, MUTED))
-        y += 14
+    W, stub, pad = 860, 130, 20
+    lx, x0, xmax = stub + pad, stub + pad + 96, W - pad
+    rows, y, t = [], 20, 0.5
+    for name, items in groups:
+        rows.append(label(lx, y + 14, name.split()[0], MUTED, size=9.5))
         x = x0
-        for k, it in enumerate(items):
-            w = len(it) * 7.3 + 22
+        for it in items:
+            w = len(it) * 6.6 + 18
             if x + w > xmax:
-                x, y = x0, y + 32
-            w, g = chip(x, y, it, t, solid=not (gi == len(groups) - 1 and it == items[-1]))
+                x, y = x0, y + 26
+            w, g = chip(x, y, it, t, size=10, h=20)
             rows.append(g)
-            x += w + 8
-            t += 0.05
-        y += 32 + 16
-    H = y + 6
+            x += w + 6
+            t += 0.04
+        y += 26 + 8
+    H = y + 4
     b = [ticket_shape(0, 0, W, H, [(stub, 0), (stub, H)])]
-    b.append(f'<line x1="{stub}" y1="14" x2="{stub}" y2="{H - 14}" stroke="{FG}" stroke-width="1.5" stroke-dasharray="2 5"/>')
-    b.append(text(22, 40, "No. 01", 13, RED, MONO, 700))
-    b.append(decrypt(22, 78, "STACK", 0.1, 28, FG, 900)[0])
-    b.append(label(22, 100, f"{sum(len(i) for _, i in groups)} tools"))
-    b.append(barcode(22, H - 58, stub - 44, 36, "stack", 0.4))
+    b.append(f'<line x1="{stub}" y1="12" x2="{stub}" y2="{H - 12}" stroke="{FG}" stroke-width="1.5" stroke-dasharray="2 5"/>')
+    b.append(text(18, 30, "No. 01", 11, RED, MONO, 700))
+    b.append(decrypt(18, 58, "STACK", 0.1, 22, FG, 900)[0])
+    b.append(label(18, 76, f"{sum(len(i) for _, i in groups)} tools", size=9))
+    b.append(barcode(18, H - 34, stub - 36, 20, "stack", 0.4))
     b += rows
     return svg(W, H, "Tech stack: " + ", ".join(i for _, its in groups for i in its), b)
 
@@ -787,24 +782,19 @@ def wrap(s, width):
     return out + [line]
 
 
-def build_project(i, name, desc, tags):
-    W, H, stub = 420, 176, 74
+def build_project(i, name, desc, tags=None):
+    W, H, stub = 860, 62, 64
     b = [ticket_shape(0, 0, W, H, [(stub, 0), (stub, H)])]
-    b.append(f'<line x1="{stub}" y1="14" x2="{stub}" y2="{H - 14}" stroke="{FG}" stroke-width="1.5" stroke-dasharray="2 5"/>')
-    b.append(text(stub / 2, 34, f"{i:02d}", 26, FG, SANS, 900, "middle"))
-    b.append(text(stub / 2, 50, "No.", 9.5, RED, MONO, 700, "middle", 1))
-    b.append(barcode(16, H - 64, stub - 32, 44, name, 0.5))
-    x = stub + 20
-    b.append(decrypt(x, 44, name.upper(), 0.15, 21, FG, 900)[0])
+    b.append(f'<line x1="{stub}" y1="12" x2="{stub}" y2="{H - 12}" stroke="{FG}" stroke-width="1.5" stroke-dasharray="2 5"/>')
+    b.append(text(stub / 2, 34, f"{i:02d}", 20, FG, SANS, 900, "middle"))
+    b.append(text(stub / 2, 48, "No.", 9.5, RED, MONO, 700, "middle", 1))
+    x = stub + 22
+    b.append(decrypt(x, 25, name.upper(), 0.15, 14, FG, 900)[0])
+    for k, ln in enumerate(wrap(desc, 98)[:2]):
+        b.append(wipe(text(x, 42 + k * 13, escape(ln), 10.5, MUTED, MONO), 0.5 + k * 0.1))
+    b.append(barcode(W - 104, 14, 44, 34, name, 0.4))
     b.append(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;3 -3;0 0" keyTimes="0;.5;1" '
-             f'dur="1.6s" begin="2s" repeatCount="indefinite"/>' + text(W - 22, 40, "\u2197", 20, RED, SANS, 900, "end") + "</g>")
-    for k, ln in enumerate(wrap(desc, 44)[:3]):
-        b.append(wipe(text(x, 74 + k * 17, escape(ln), 11.5, MUTED, MONO), 0.6 + k * 0.12))
-    cx = x
-    for k, tg in enumerate(tags):
-        w, g = chip(cx, H - 40, tg, 1.1 + k * 0.08, solid=k == 0, size=10, h=21)
-        b.append(g)
-        cx += w + 6
+             f'dur="1.6s" begin="2s" repeatCount="indefinite"/>' + text(W - 22, 38, "\u2197", 18, RED, SANS, 900, "end") + "</g>")
     return svg(W, H, f"{name}: {desc}", b)
 
 
@@ -840,14 +830,11 @@ def main():
         rng.seed(7)
         outdir = os.path.join(ROOT, "assets", v) if "--all-variants" in args else os.path.join(ROOT, "assets")
         os.makedirs(outdir, exist_ok=True)
-        out = {"intro.svg": build_intro(p, tokens), "experience.svg": build_experience(p["experience"]),
-               "footer.svg": build_footer(p["outro"])}
+        out = {"intro.svg": build_intro(p, tokens), "experience.svg": build_experience(p["experience"])}
         if lc:
             out["leetcode.svg"] = build_leetcode(lc)
-            out["lc-rating.svg"] = build_lc_rating(lc)
         if cf:
             out["codeforces.svg"] = build_codeforces(cf)
-            out["cf-rating.svg"] = build_cf_rating(cf)
         out["stack.svg"] = build_stack(p["stack"])
         for i, (nm, _repo, desc, tags) in enumerate(p["projects"], 1):
             out[f"proj-{i:02d}.svg"] = build_project(i, nm, desc, tags)

@@ -15,28 +15,8 @@
     },
     {
       "key": "Focus",
-      "value": "Ledgers & AML · Agentic AI · RAG · Storage engines",
+      "value": "Backend · Agentic AI",
       "accent": true
-    },
-    {
-      "key": "Building",
-      "value": "LedgerAML · FinScope · kvd · Collby"
-    },
-    {
-      "key": "Stack",
-      "value": "Go · Python · TypeScript · PostgreSQL · PyTorch"
-    },
-    {
-      "key": "LeetCode",
-      "value": "{lc_solved} solved · max streak {lc_max_streak}d"
-    },
-    {
-      "key": "Codeforces",
-      "value": "{cf_rating} ({cf_rank}) · {cf_solved} solved"
-    },
-    {
-      "key": "GitHub",
-      "value": "{github_line}"
     }
   ],
   "experience": [
