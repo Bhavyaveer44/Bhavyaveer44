@@ -1,0 +1,181 @@
+{
+  "variant": "grid",
+  "github": "Bhavyaveer44",
+  "leetcode": "ouVzXXzr",
+  "codeforces": "bhavyaveer",
+  "name": "Bhavyaveer",
+  "role": "Backend & Applied-AI Engineer",
+  "email": "bhavyaveer@gmail.com",
+  "linkedin": "bhavyaveer-kumar",
+  "now": "Full Stack Developer Intern @ MusB Research",
+  "facts": [
+    {
+      "key": "Education",
+      "value": "B.Tech CSE · VIT Vellore · 2024–28"
+    },
+    {
+      "key": "Focus",
+      "value": "Ledgers & AML · Agentic AI · RAG · Storage engines",
+      "accent": true
+    },
+    {
+      "key": "Building",
+      "value": "LedgerAML · FinScope · kvd · Collby"
+    },
+    {
+      "key": "Stack",
+      "value": "Go · Python · TypeScript · PostgreSQL · PyTorch"
+    },
+    {
+      "key": "LeetCode",
+      "value": "{lc_solved} solved · max streak {lc_max_streak}d"
+    },
+    {
+      "key": "Codeforces",
+      "value": "{cf_rating} ({cf_rank}) · {cf_solved} solved"
+    },
+    {
+      "key": "GitHub",
+      "value": "{github_line}"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "MusB Research",
+      "dates": "Nov 2026 – Present",
+      "location": "Remote"
+    },
+    {
+      "role": "Software Engineering Intern",
+      "company": "Stealth Startup",
+      "dates": "May 2026 – Jul 2026",
+      "location": "Remote"
+    }
+  ],
+  "outro": "Thanks for stopping by. Have a great day.",
+  "stack": [
+    [
+      "Languages",
+      [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go"
+      ]
+    ],
+    [
+      "Web & data",
+      [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Supabase",
+        "Docker"
+      ]
+    ],
+    [
+      "ML & AI",
+      [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "OpenCV",
+        "Scikit-learn",
+        "Hugging Face",
+        "LangChain",
+        "LlamaIndex",
+        "CrewAI",
+        "Groq"
+      ]
+    ]
+  ],
+  "projects": [
+    [
+      "LedgerAML",
+      "LedgerAML",
+      "Double-entry ledger service with an AML monitoring pipeline fed by a transactional outbox",
+      [
+        "Ledger",
+        "AML",
+        "Outbox"
+      ]
+    ],
+    [
+      "FinScope",
+      "FinScope",
+      "Autonomous equity-research agent with a plan, tool-use, critique and revise loop",
+      [
+        "Agents",
+        "Research"
+      ]
+    ],
+    [
+      "Hybrag",
+      "hybrag",
+      "Hybrid RAG benchmarked end-to-end with RAGAS",
+      [
+        "RAG",
+        "RAGAS"
+      ]
+    ],
+    [
+      "Rattafy",
+      "rattafy",
+      "AI exam-prep app with vision-OCR fallback and multi-provider LLM rotation",
+      [
+        "OCR",
+        "LLM"
+      ]
+    ],
+    [
+      "Lockin",
+      "lockin",
+      "Privacy-first deep-work coach running MediaPipe vision fully in-browser, with Groq daily debriefs",
+      [
+        "MediaPipe",
+        "Groq"
+      ]
+    ],
+    [
+      "VIT PYQ Insight",
+      "vit-pyq-insight",
+      "Agentic RAG over exam papers using LangGraph, ChromaDB and local Ollama models",
+      [
+        "LangGraph",
+        "ChromaDB",
+        "Ollama"
+      ]
+    ],
+    [
+      "AI Job Tracker",
+      "ai-job-tracker",
+      "Job-application Kanban with LLM JD extraction, ATS scoring and an agentic resume-rewrite loop",
+      [
+        "LLM",
+        "ATS",
+        "Agents"
+      ]
+    ],
+    [
+      "kvd",
+      "kvd",
+      "Redis-compatible key-value store in Go with WAL and sharded locking",
+      [
+        "Go",
+        "WAL"
+      ]
+    ],
+    [
+      "Collby",
+      "Collby",
+      "Real-time collaborative editor with a hand-rolled CRDT",
+      [
+        "CRDT",
+        "Realtime"
+      ]
+    ]
+  ]
+}

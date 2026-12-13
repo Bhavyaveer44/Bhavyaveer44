@@ -1,53 +1,70 @@
-<div align="center"> 
+<!-- Cards in ./assets are rebuilt daily by .github/workflows/cards.yml from profile.json. -->
 
-  <p>
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-    <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
-    <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" />
-    <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" />
-    <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" />
-    <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" />
-    <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" />
-    <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-    <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" /> 
-    <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" /> 
-    <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" /> 
-    <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white" /> 
-    <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />
-    <img src="https://img.shields.io/badge/LlamaIndex-E1E84B?style=flat-square&logo=llamaindex&logoColor=black" /> 
-    <img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" /> 
-    <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" />
-    <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square&logo=groq&logoColor=white" />
-    <img src="https://img.shields.io/badge/CrewAI-FF5A50?style=flat-square&logo=crewai&logoColor=white" /> 
-  </p>
-</div>
+<p align="center">
+  <img src="./assets/intro.svg" width="100%" alt="Bhavyaveer: Backend & Applied-AI Engineer. B.Tech CSE at VIT Vellore, Full Stack Developer Intern at MusB Research." />
+</p>
+
+<p align="center">
+  <img src="./assets/stack.svg" width="100%" alt="Tech stack: Python, TypeScript, JavaScript, Go, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Docker, PyTorch, TensorFlow, Keras, OpenCV, Scikit-learn, Hugging Face, LangChain, LlamaIndex, CrewAI, Groq" />
+</p>
 
 <br>
 
-<div>
-  <h3><code>Projects:</code></h3>
-  <p>
-    <b><a href="https://github.com/Bhavyaveer44/LedgerAML">LedgerAML</a></b> : Double-entry ledger service with an AML monitoring pipeline fed by a transactional outbox<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/FinScope">FinScope</a></b> : Autonomous equity-research agent with a plan, tool-use, critique and revise loop<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/hybrag">Hybrag</a></b> : Hybrid RAG benchmarked end-to-end with RAGAS<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/rattafy">Rattafy</a></b> : AI exam-prep app with vision-OCR fallback and multi-provider LLM rotation<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/lockin">Lockin</a></b> : Privacy-first deep-work coach running MediaPipe vision fully in-browser, with Groq daily debriefs<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/vit-pyq-insight">VIT PYQ Insight</a></b> : Agentic RAG over exam papers using LangGraph, ChromaDB and local Ollama models<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/ai-job-tracker">AI Job Tracker</a></b> : Job-application Kanban with LLM JD extraction, ATS scoring and an agentic resume-rewrite loop<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/kvd">kvd</a></b> : Redis-compatible key-value store in Go with WAL and sharded locking<br><br>
-    <b><a href="https://github.com/Bhavyaveer44/Collby">Collby</a></b> : Real-time collaborative editor with a hand-rolled CRDT<br><br>
-  </p>
-</div>
+<img src="./assets/h-projects.svg" width="100%" alt="02 Projects" />
 
-<br>
+<p align="center">
+  <a href="https://github.com/Bhavyaveer44/LedgerAML"><img src="./assets/proj-01.svg" width="49%" alt="LedgerAML: Double-entry ledger service with an AML monitoring pipeline fed by a transactional outbox" /></a>
+  <a href="https://github.com/Bhavyaveer44/FinScope"><img src="./assets/proj-02.svg" width="49%" alt="FinScope: Autonomous equity-research agent with a plan, tool-use, critique and revise loop" /></a>
+  <a href="https://github.com/Bhavyaveer44/hybrag"><img src="./assets/proj-03.svg" width="49%" alt="Hybrag: Hybrid RAG benchmarked end-to-end with RAGAS" /></a>
+  <a href="https://github.com/Bhavyaveer44/rattafy"><img src="./assets/proj-04.svg" width="49%" alt="Rattafy: AI exam-prep app with vision-OCR fallback and multi-provider LLM rotation" /></a>
+  <a href="https://github.com/Bhavyaveer44/lockin"><img src="./assets/proj-05.svg" width="49%" alt="Lockin: Privacy-first deep-work coach running MediaPipe vision fully in-browser, with Groq daily debriefs" /></a>
+  <a href="https://github.com/Bhavyaveer44/vit-pyq-insight"><img src="./assets/proj-06.svg" width="49%" alt="VIT PYQ Insight: Agentic RAG over exam papers using LangGraph, ChromaDB and local Ollama models" /></a>
+  <a href="https://github.com/Bhavyaveer44/ai-job-tracker"><img src="./assets/proj-07.svg" width="49%" alt="AI Job Tracker: Job-application Kanban with LLM JD extraction, ATS scoring and an agentic resume-rewrite loop" /></a>
+  <a href="https://github.com/Bhavyaveer44/kvd"><img src="./assets/proj-08.svg" width="49%" alt="kvd: Redis-compatible key-value store in Go with WAL and sharded locking" /></a>
+  <a href="https://github.com/Bhavyaveer44/Collby"><img src="./assets/proj-09.svg" width="49%" alt="Collby: Real-time collaborative editor with a hand-rolled CRDT" /></a>
+</p>
 
-<div align="center">
+<br><br>
+
+<img src="./assets/h-competitive.svg" width="100%" alt="03 Competitive programming" />
+
+<p align="center">
+  <a href="https://leetcode.com/u/ouVzXXzr/"><img src="./assets/leetcode.svg" width="49%" alt="LeetCode: problems solved, difficulty split, submission heatmap and streaks" /></a>
+  <a href="https://codeforces.com/profile/bhavyaveer"><img src="./assets/codeforces.svg" width="49%" alt="Codeforces: problems solved, rating bands, submission heatmap and streaks" /></a>
+</p>
+<p align="center">
+  <a href="https://leetcode.com/u/ouVzXXzr/"><img src="./assets/lc-rating.svg" width="49%" alt="LeetCode contest rating" /></a>
+  <a href="https://codeforces.com/profile/bhavyaveer"><img src="./assets/cf-rating.svg" width="49%" alt="Codeforces rating history" /></a>
+</p>
+
+<img src="./assets/h-experience.svg" width="100%" alt="04 Experience" />
+
+<p align="center">
+  <img src="./assets/experience.svg" width="100%" alt="Full Stack Developer Intern at MusB Research (Nov 2026 to present, remote). Software Engineering Intern at a stealth startup (May to Jul 2026, remote)." />
+</p>
+
+<img src="./assets/h-activity.svg" width="100%" alt="05 Activity" />
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bhavyaveer44/Bhavyaveer44/output/pacman-contribution-graph-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Bhavyaveer44/Bhavyaveer44/output/pacman-contribution-graph.svg">
-    <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Bhavyaveer44/Bhavyaveer44/output/pacman-contribution-graph.svg">
+    <img alt="Pacman eating the contribution graph" src="https://raw.githubusercontent.com/Bhavyaveer44/Bhavyaveer44/output/pacman-contribution-graph.svg">
   </picture>
-</div>
+</p>
+
+<img src="./assets/h-contact.svg" width="100%" alt="06 Contact" />
+
+<p align="center">
+  <a href="mailto:bhavyaveer@gmail.com"><img src="./assets/btn-email.svg" height="44" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/bhavyaveer-kumar"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
+  <a href="https://github.com/Bhavyaveer44"><img src="./assets/btn-github.svg" height="44" alt="GitHub" /></a>
+  <a href="https://leetcode.com/u/ouVzXXzr/"><img src="./assets/btn-leetcode.svg" height="44" alt="LeetCode" /></a>
+  <a href="https://codeforces.com/profile/bhavyaveer"><img src="./assets/btn-codeforces.svg" height="44" alt="Codeforces" /></a>
+</p>
+
+<p align="center">
+  <img src="./assets/footer.svg" width="100%" alt="Thanks for stopping by. Have a great day." />
+</p>
+
+<p align="center"><sub>Bhavyaveer © 2026 · Building something with backend systems or applied AI? <a href="mailto:bhavyaveer@gmail.com">bhavyaveer@gmail.com</a></sub></p>
