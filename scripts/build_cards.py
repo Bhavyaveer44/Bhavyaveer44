@@ -230,9 +230,12 @@ def build_intro(p):
             f'<tspan fill="{ACC}">{e(last.upper())}</tspan></text>')
     rows = [("Education", p["facts"][0]["value"]), ("Focus", p["facts"][1]["value"]), ("Now", p["now"])]
     facts = "".join(t(22, 112 + i * 20, k.upper(), 10.5, ACC, extra='letter-spacing="1.8"') + t(118, 112 + i * 20, v, 13)
-                    for i, (k, v) in enumerate(rows))
-    cur = (f'<rect x="{118 + len(p["now"]) * 6.75:.0f}" y="{112+40-11}" width="7" height="13" fill="{ACC}">'
-           f'<animate attributeName="opacity" values="1;0;1" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>')
+                    for i, (k, v) in enumerate(rows[:2]))
+    facts += t(22, 152, "NOW", 10.5, ACC, extra='letter-spacing="1.8"')
+    facts += (f'<text x="118" y="152" font-family="{SANS}" font-size="13" fill="{FG}">{e(p["now"])}'
+              f'<tspan dx="3" fill="{ACC}">\u258c<animate attributeName="fill-opacity" values="1;0;1" dur="1s" '
+              f'calcMode="discrete" repeatCount="indefinite"/></tspan></text>')
+    cur = ''
     body = (f'<clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="6"/></clipPath><g clip-path="url(#c)">'
             + "".join(sky) + '</g>' + name + t(22, 84, p["role"], 12, MUT) + facts + cur)
     return svg(W, H, f'{p["name"]}: {p["role"]}', body)
@@ -291,7 +294,7 @@ def build_codeforces(cf):
 
 
 def build_experience(items):
-    H = 36 + 24 * len(items)
+    H = 44 + 24 * len(items)
     rows = []
     for i, it in enumerate(items):
         y = 56 + i * 24
