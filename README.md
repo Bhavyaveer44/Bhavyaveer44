@@ -44,9 +44,6 @@
   <img src="./assets/h-contact.svg" width="100%" alt="Contact" /><br>
   <a href="mailto:bhavyaveer@gmail.com"><img src="./assets/btn-email.svg" height="36" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/bhavyaveer-kumar"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>
-  <a href="https://github.com/Bhavyaveer44"><img src="./assets/btn-github.svg" height="36" alt="GitHub" /></a>
   <a href="https://leetcode.com/u/ouVzXXzr/"><img src="./assets/btn-leetcode.svg" height="36" alt="LeetCode" /></a>
   <a href="https://codeforces.com/profile/bhavyaveer"><img src="./assets/btn-codeforces.svg" height="36" alt="Codeforces" /></a>
 </p>
-
-<p align="center"><sub>Bhavyaveer © 2026 · Building something with backend systems or applied AI? <a href="mailto:bhavyaveer@gmail.com">bhavyaveer@gmail.com</a></sub></p>
